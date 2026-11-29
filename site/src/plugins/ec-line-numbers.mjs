@@ -43,8 +43,7 @@ function lineNumberElement(value, variantClass, width) {
       className: ['lec-ln', variantClass],
       style: `--lecLnWidth: ${width}ch`,
     },
-    children:
-      value === undefined ? [] : [{ type: 'text', value: String(value) }],
+    children: value === undefined ? [] : [{ type: 'text', value: String(value) }],
   };
 }
 
@@ -116,8 +115,7 @@ export default function ecLineNumbers() {
           renderPhase: 'earlier',
           renderLine: ({ lineIndex }) =>
             lineNumberElement(numbers[lineIndex], variantClass, width),
-          renderPlaceholder: () =>
-            lineNumberElement(undefined, variantClass, width),
+          renderPlaceholder: () => lineNumberElement(undefined, variantClass, width),
         });
 
         // 登録順がそのまま左からの並び順になる。

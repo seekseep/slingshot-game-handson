@@ -10,6 +10,8 @@ import remarkDownload from './src/plugins/remark-download.mjs';
 import remarkEditor from './src/plugins/remark-editor.mjs';
 import remarkScript from './src/plugins/remark-script.mjs';
 import remarkCode from './src/plugins/remark-code.mjs';
+import remarkFaq from './src/plugins/remark-faq.mjs';
+import remarkCards from './src/plugins/remark-cards.mjs';
 import ecLineNumbers from './src/plugins/ec-line-numbers.mjs';
 import lectureSync from './src/integrations/lecture-sync.mjs';
 
@@ -67,6 +69,10 @@ function calloutIntegration() {
         config.markdown.processor?.options.remarkPlugins.push(remarkScript);
         // `:::code{filepath=... offset=...}` をファイル名 + 行番号つきコードに変換。
         config.markdown.processor?.options.remarkPlugins.push(remarkCode);
+        // `:::faq` を開いて読む「よくある質問」（<details>）に変換。名前衝突なし。
+        config.markdown.processor?.options.remarkPlugins.push(remarkFaq);
+        // `::::cards` / `:::card` を、カード全体が 1 つのリンクのカード一覧に変換（コラムの一覧など）。名前衝突なし。
+        config.markdown.processor?.options.remarkPlugins.push(remarkCards);
       },
     },
   };
@@ -105,6 +111,8 @@ export default defineConfig({
         './src/styles/download.css',
         './src/styles/editor.css',
         './src/styles/code.css',
+        './src/styles/faq.css',
+        './src/styles/cards.css',
       ],
       // `:::code` が付けた startLineNumber / startNewLineNumber を読んで
       // ガターに行番号を出す自作プラグイン。それ以外のコードブロックには何もしない。

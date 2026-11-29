@@ -3,8 +3,9 @@
 # boxY = groundTop - boxSize / 2 - i * boxSize が、どの高さを指すのかを見せる。
 # 四角の絵は中心ぞろえなので、箱の中心に点を打って基準点が分かるようにする。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, INK_SCALE, PALETTE
 
 PALETTE["screen"] = {"bg": "#fdf6e3", "border": "#c2a878", "text": "#7c6636"}

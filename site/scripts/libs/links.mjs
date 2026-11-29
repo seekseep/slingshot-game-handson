@@ -5,7 +5,8 @@
  *   - sections/ 配下のソースコードや他リソース → GitHub blob URL に変換
  *   - 画像 (`![...](...)`) → GitHub raw URL に変換 (blob は HTML を返し <img> が壊れるため)
  *   - リポジトリルート直下のファイル (AGENTS.md など) → GitHub blob URL に変換
- *   - 手書きセンチネル `./project.zip` → 生成した配布 ZIP の URL に差し替え
+ *   - 手書きセンチネル `./project.zip` → 生成した配布 ZIP（その節を終えた状態）の URL に差し替え
+ *   - 手書きセンチネル `./start.zip` → その節を始める状態の ZIP の URL に差し替え
  */
 
 import path from 'node:path';
@@ -33,17 +34,10 @@ export function publicTargetFor(resolved, base) {
 
 /** fromUrl から toUrl への相対 URL を組み立てる (末尾スラッシュ付き)。 */
 function relativeUrl(fromUrl, toUrl, hash = '') {
-  const fromSegs = fromUrl
-    .replace(/^\/|\/$/g, '')
-    .split('/')
-    .filter(Boolean);
-  const toSegs = toUrl
-    .replace(/^\/|\/$/g, '')
-    .split('/')
-    .filter(Boolean);
+  const fromSegs = fromUrl.replace(/^\/|\/$/g, '').split('/').filter(Boolean);
+  const toSegs = toUrl.replace(/^\/|\/$/g, '').split('/').filter(Boolean);
   let i = 0;
-  while (i < fromSegs.length && i < toSegs.length && fromSegs[i] === toSegs[i])
-    i++;
+  while (i < fromSegs.length && i < toSegs.length && fromSegs[i] === toSegs[i]) i++;
   const ups = fromSegs.length - i;
   const downs = toSegs.slice(i);
   let rel;
@@ -95,11 +89,9 @@ function resolveSiteUrl(resolved, isDirLink) {
  * @param {string} opts.repo            GitHub リポジトリ URL
  * @param {string} opts.base            サイトの base プレフィックス
  * @param {string|null} [opts.downloadUrl]  `./project.zip` の差し替え先 (対象外なら null)
+ * @param {string|null} [opts.startUrl]     `./start.zip` の差し替え先 (対象外なら null)
  */
-export function transformLinks(
-  content,
-  { sourceDir, sourceSiteUrl, repo, base, downloadUrl = null },
-) {
+export function transformLinks(content, { sourceDir, sourceSiteUrl, repo, base, downloadUrl = null, startUrl = null }) {
   // 画像 (`![alt](...)`) はソースコードのように blob URL へ飛ばすと、blob は画像
   // 本体ではなく HTML ページを返すため <img> がリンク切れになる。画像だけは
   // 画像バイト列をそのまま返す raw.githubusercontent.com に向ける。
@@ -113,61 +105,56 @@ export function transformLinks(
       : `${repo}/blob/main/${repoRel}${hash}${titlePart}`;
   };
 
-  return content.replace(
-    /(!?)(\[[^\]]*\])\(([^)\s]+)(\s+"[^"]*")?\)/g,
-    (match, bang, label, rawTarget, title) => {
-      const target = rawTarget.trim();
-      const titlePart = title || '';
-      const isImage = bang === '!';
-      const prefix = `${bang}${label}`;
+  return content.replace(/(!?)(\[[^\]]*\])\(([^)\s]+)(\s+"[^"]*")?\)/g, (match, bang, label, rawTarget, title) => {
+    const target = rawTarget.trim();
+    const titlePart = title || '';
+    const isImage = bang === '!';
+    const prefix = `${bang}${label}`;
 
-      if (/^(https?:|mailto:|tel:|#)/i.test(target)) return match;
-      if (target.startsWith('/')) return match;
+    if (/^(https?:|mailto:|tel:|#)/i.test(target)) return match;
+    if (target.startsWith('/')) return match;
 
-      const [pathPart, hashPart = ''] = target.split('#', 2);
-      const hash = hashPart ? `#${hashPart}` : '';
-      const isDirLink = pathPart.endsWith('/');
-      const resolved = path.posix
-        .normalize(path.posix.join(sourceDir, pathPart))
-        .replace(/\/$/, '');
+    const [pathPart, hashPart = ''] = target.split('#', 2);
+    const hash = hashPart ? `#${hashPart}` : '';
+    const isDirLink = pathPart.endsWith('/');
+    const resolved = path.posix.normalize(path.posix.join(sourceDir, pathPart)).replace(/\/$/, '');
 
-      // 本文中の手書きセンチネル `./project.zip` を、生成した配布 ZIP の URL に差し替える。
-      if (downloadUrl && path.posix.basename(resolved) === 'project.zip') {
-        return `${prefix}(${downloadUrl}${hash}${titlePart})`;
-      }
+    // 本文中の手書きセンチネル `./project.zip` を、生成した配布 ZIP の URL に差し替える。
+    if (downloadUrl && path.posix.basename(resolved) === 'project.zip') {
+      return `${prefix}(${downloadUrl}${hash}${titlePart})`;
+    }
+    if (startUrl && path.posix.basename(resolved) === 'start.zip') {
+      return `${prefix}(${startUrl}${hash}${titlePart})`;
+    }
 
-      if (PUBLIC_ASSETS.has(path.posix.basename(resolved))) {
-        const t = publicTargetFor(resolved, base);
-        if (t) return `${prefix}(${t.url}${hash}${titlePart})`;
-      }
+    if (PUBLIC_ASSETS.has(path.posix.basename(resolved))) {
+      const t = publicTargetFor(resolved, base);
+      if (t) return `${prefix}(${t.url}${hash}${titlePart})`;
+    }
 
-      if (!target.startsWith('./') && !target.startsWith('../')) return match;
-      if (resolved.startsWith('..') || resolved === '..') return match;
+    if (!target.startsWith('./') && !target.startsWith('../')) return match;
+    if (resolved.startsWith('..') || resolved === '..') return match;
 
-      // section 内の画像 (`<sec>/<lec>/images/...`) は public/ にコピーして base 相対で
-      // 配信する。GitHub raw (main) と違い、push しなくてもローカル・本番の両方で表示される。
-      if (isImage) {
-        const im = resolved.match(
-          /^sections\/([\w-]+)\/([\w-]+)\/(images\/.+)$/,
-        );
-        if (im)
-          return `${prefix}(${base}/${im[1]}/${im[2]}/${im[3]}${hash}${titlePart})`;
-      }
+    // section 内の画像 (`<sec>/<lec>/images/...`) は public/ にコピーして base 相対で
+    // 配信する。GitHub raw (main) と違い、push しなくてもローカル・本番の両方で表示される。
+    if (isImage) {
+      const im = resolved.match(/^sections\/([\w-]+)\/([\w-]+)\/(images\/.+)$/);
+      if (im) return `${prefix}(${base}/${im[1]}/${im[2]}/${im[3]}${hash}${titlePart})`;
+    }
 
-      const toUrl = resolveSiteUrl(resolved, isDirLink);
-      if (toUrl) {
-        return `${prefix}(${relativeUrl(sourceSiteUrl, toUrl, hash)}${titlePart})`;
-      }
+    const toUrl = resolveSiteUrl(resolved, isDirLink);
+    if (toUrl) {
+      return `${prefix}(${relativeUrl(sourceSiteUrl, toUrl, hash)}${titlePart})`;
+    }
 
-      if (resolved.startsWith('sections/')) {
-        return `${prefix}(${githubAsset(isImage, resolved, hash, titlePart)})`;
-      }
+    if (resolved.startsWith('sections/')) {
+      return `${prefix}(${githubAsset(isImage, resolved, hash, titlePart)})`;
+    }
 
-      if (!resolved.includes('/') && resolved.length > 0) {
-        return `${prefix}(${githubAsset(isImage, resolved, hash, titlePart)})`;
-      }
+    if (!resolved.includes('/') && resolved.length > 0) {
+      return `${prefix}(${githubAsset(isImage, resolved, hash, titlePart)})`;
+    }
 
-      return match;
-    },
-  );
+    return match;
+  });
 }

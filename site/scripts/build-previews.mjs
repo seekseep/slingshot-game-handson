@@ -45,9 +45,7 @@ async function findDemos() {
     const [, sec, lec, , demo] = parts;
     found.push({ lectureRel: `sections/${sec}/${lec}`, demo });
   }
-  return found.sort((a, b) =>
-    `${a.lectureRel}/${a.demo}`.localeCompare(`${b.lectureRel}/${b.demo}`),
-  );
+  return found.sort((a, b) => `${a.lectureRel}/${a.demo}`.localeCompare(`${b.lectureRel}/${b.demo}`));
 }
 
 async function main() {
@@ -56,35 +54,23 @@ async function main() {
 
   const lectures = await findLectures();
   if (lectures.length === 0) {
-    console.warn(
-      '[build-previews] no lectures found (sections/*/*/example/index.html)',
-    );
+    console.warn('[build-previews] no lectures found (sections/*/*/example/index.html)');
   }
 
   for (const lectureRel of lectures) {
     const [, sec, lec] = lectureRel.split('/');
     const srcAbs = path.join(ROOT, ...exampleDirOf(lectureRel).split('/'));
     const destAbs = path.join(PREVIEW_DIR, previewNameOf(sec, lec));
-    const rels = await copyTree(srcAbs, destAbs, {
-      ignoreDirs: IGNORE_DIRS,
-      ignoreNames: IGNORE_NAMES,
-    });
-    console.log(
-      `[build-previews] ${lectureRel}/example -> public/preview/${previewNameOf(sec, lec)}/ (${rels.length} files)`,
-    );
+    const rels = await copyTree(srcAbs, destAbs, { ignoreDirs: IGNORE_DIRS, ignoreNames: IGNORE_NAMES });
+    console.log(`[build-previews] ${lectureRel}/example -> public/preview/${previewNameOf(sec, lec)}/ (${rels.length} files)`);
   }
 
   for (const { lectureRel, demo } of await findDemos()) {
     const [, sec, lec] = lectureRel.split('/');
     const srcAbs = path.join(ROOT, ...demosDirOf(lectureRel).split('/'), demo);
     const destAbs = path.join(PREVIEW_DIR, previewNameOf(sec, lec, demo));
-    const rels = await copyTree(srcAbs, destAbs, {
-      ignoreDirs: IGNORE_DIRS,
-      ignoreNames: IGNORE_NAMES,
-    });
-    console.log(
-      `[build-previews] ${lectureRel}/demos/${demo} -> public/preview/${previewNameOf(sec, lec, demo)}/ (${rels.length} files)`,
-    );
+    const rels = await copyTree(srcAbs, destAbs, { ignoreDirs: IGNORE_DIRS, ignoreNames: IGNORE_NAMES });
+    console.log(`[build-previews] ${lectureRel}/demos/${demo} -> public/preview/${previewNameOf(sec, lec, demo)}/ (${rels.length} files)`);
   }
 
   console.log('[build-previews] done');

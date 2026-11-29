@@ -4,8 +4,9 @@
 # 図形の色は Phaser が赤・緑・青に分解して計算する（FillStyleCanvas のビット演算）ので数値。
 # 文字の色はブラウザの文字描画（context.fillStyle）にそのまま渡るので CSS と同じ文字列。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 880, 372

@@ -71,8 +71,7 @@ export default function remarkCode() {
 
       // `:::code[説明]` の `[説明]` 部分（directiveLabel）を取り出す。
       const labelIndex = node.children.findIndex(
-        (child) =>
-          child.type === 'paragraph' && child.data && child.data.directiveLabel,
+        (child) => child.type === 'paragraph' && child.data && child.data.directiveLabel,
       );
       let labelChildren = null;
       if (labelIndex !== -1) {
@@ -85,8 +84,7 @@ export default function remarkCode() {
       if (filepath) meta.push(`title="${filepath}"`);
       if (isDiff) {
         // 元の言語を lang= に退避してから diff に差し替える。
-        if (codeNode.lang && codeNode.lang !== 'diff')
-          meta.push(`lang=${codeNode.lang}`);
+        if (codeNode.lang && codeNode.lang !== 'diff') meta.push(`lang=${codeNode.lang}`);
         codeNode.lang = 'diff';
         meta.push(`startLineNumber=${offset}`);
         meta.push(`startNewLineNumber=${newOffset}`);
@@ -99,10 +97,7 @@ export default function remarkCode() {
       if (labelChildren) {
         children.push({
           type: 'paragraph',
-          data: {
-            hName: 'p',
-            hProperties: { className: ['lecture-code-note'] },
-          },
+          data: { hName: 'p', hProperties: { className: ['lecture-code-note'] } },
           children: labelChildren,
         });
       }

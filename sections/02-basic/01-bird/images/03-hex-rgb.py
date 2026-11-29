@@ -2,8 +2,9 @@
 # スキーマ: PART-WHOLE（6桁 = 赤2桁 + 緑2桁 + 青2桁）+ SCALE（00〜ff の明るさ）
 # 色の6桁を2桁ずつ区切ると赤・緑・青の明るさで、3つ合わさって1つの色になる。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 # 出来あがる色そのものを見せる図なので、この図だけで使う色を足す

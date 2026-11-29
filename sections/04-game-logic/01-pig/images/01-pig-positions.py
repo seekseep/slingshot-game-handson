@@ -3,8 +3,9 @@
 # pigPositions の 3 つの座標が、画面のどこを指すのかを見せる。
 # 丸の絵も中心ぞろえなので、地面の上に置くには半径ぶん上げる。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, INK_SCALE, PALETTE
 
 PALETTE["screen"] = {"bg": "#fdf6e3", "border": "#c2a878", "text": "#7c6636"}

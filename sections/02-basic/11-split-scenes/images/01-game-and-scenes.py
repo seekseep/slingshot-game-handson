@@ -4,8 +4,9 @@
 # 1つの Phaser.Game が StartScene / GameScene / GameOverScene を抱えていて、
 # 動いているのは常に1つだけ。main.js の scene 配列で3つとも登録する、という図。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 960, 520

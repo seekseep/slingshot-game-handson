@@ -3,8 +3,9 @@
 # game/ に置くのは index.html と main.js の2つだけ。index.html は入れ物で、
 # Phaser 本体（CDN）と main.js を読み込む役をする。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 900, 410

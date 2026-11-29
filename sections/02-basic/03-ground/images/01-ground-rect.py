@@ -4,8 +4,9 @@
 # そこから上面 groundTop がどう決まるのかを見せる。
 # 画面 720x480 を 0.6 倍で描き、数字はゲーム内の座標のまま出す。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, INK_SCALE, PALETTE
 
 PALETTE["screen"] = {"bg": "#fdf6e3", "border": "#c2a878", "text": "#7c6636"}

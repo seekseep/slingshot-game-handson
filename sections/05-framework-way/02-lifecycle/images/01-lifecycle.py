@@ -5,8 +5,9 @@
 # Phaser がシーンのメソッドを「決まった順番で」呼んでいく流れ。呼ぶのは常に Phaser 側で、
 # 私たちは呼ばれる場所に中身を書くだけ、という関係を1枚にする。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 780, 750

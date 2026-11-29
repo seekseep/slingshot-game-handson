@@ -2,8 +2,9 @@
 # スキーマ: SPLITTING（同じ6桁が、渡す先によって2つの書き方に分かれる）
 # 図形には 0x 付きの数値、背景と文字には '#' 付きの文字列を渡す。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 880, 390

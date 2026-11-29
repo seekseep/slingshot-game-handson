@@ -2,8 +2,9 @@
 # スキーマ: CONTAINER（1つの game/ の中にゲーム一式が入る）
 # 開くのはこのフォルダ1つだけ。中の2ファイルはまだ無く、次の節で作る（破線で表す）。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 760, 390

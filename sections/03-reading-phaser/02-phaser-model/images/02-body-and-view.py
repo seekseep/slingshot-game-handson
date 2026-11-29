@@ -3,8 +3,9 @@
 #          + CYCLE（毎フレームこの 2 手をくり返す）
 # 体と見た目は別もので、①エンジンが計算した位置を ②Phaser が絵に移す、という流れ。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 W, H = 1000, 440
