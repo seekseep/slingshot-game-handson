@@ -18,11 +18,12 @@ import { promisify } from 'node:util';
 const execFileAsync = promisify(execFile);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// src/integrations から 2 つ上が apps/site（= 教材ソースのルート）。
-const ROOT = path.resolve(__dirname, '..', '..');
+// src/integrations から 2 つ上が site/、3 つ上がリポジトリルート（= 教材ソースのルート）。
+const SITE_DIR = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(SITE_DIR, '..');
 const SECTIONS_DIR = path.join(ROOT, 'sections');
 const README = path.join(ROOT, 'README.md');
-const SYNC_SCRIPT = path.join(ROOT, 'scripts', 'sync-lectures.mjs');
+const SYNC_SCRIPT = path.join(SITE_DIR, 'scripts', 'sync-lectures.mjs');
 
 /** 監視対象（sections 配下 or ルート README）の .md 変更だけ拾う。 */
 function isLectureSource(file) {
@@ -47,7 +48,7 @@ export default function lectureSync() {
           }
           running = true;
           try {
-            await execFileAsync(process.execPath, [SYNC_SCRIPT], { cwd: ROOT });
+            await execFileAsync(process.execPath, [SYNC_SCRIPT], { cwd: SITE_DIR });
             logger.info('教材ソースを同期しました (sections → src/content/docs)');
           } catch (err) {
             logger.error(`同期に失敗しました: ${err?.stderr || err?.message || err}`);

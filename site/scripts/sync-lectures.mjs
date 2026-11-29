@@ -217,9 +217,9 @@ function deriveDestination(srcRel) {
 }
 
 async function findPublishableMarkdown() {
-  // ROOT(apps/site) 直下のアプリ・生成物ディレクトリは走査しない。
+  // ROOT 直下のアプリ・生成物ディレクトリは走査しない。
   // 対象は実質 README.md と sections/** のみ。
-  const SKIP_TOP = new Set(['node_modules', '.git', 'src', 'scripts', 'public', 'dist', '.astro']);
+  const SKIP_TOP = new Set(['node_modules', '.git', 'site', 'dist', '.astro']);
   const it = glob('**/*.md', {
     cwd: ROOT,
     exclude: (rel) => {
