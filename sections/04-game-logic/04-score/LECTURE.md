@@ -12,20 +12,18 @@ title: ブタを倒してスコアを足す
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## スコアの表示を用意する
 
 スコアと、その表示（右上の文字）を用意します。
+倒すたびに加点するコード（下の「倒すたびに加点する」）も、下の差分に入っています。
 
-:::code[`create` の中（`this.pigsLeft` を決めたコードの後）]{filepath=scenes/game-scene.js offset=51}
-
-```js
-this.score = 0;
-this.scoreText = this.add
-  .text(700, 30, 'スコア: 0', { fontSize: '20px', color: '#333333' })
-  .setOrigin(1, 0.5);
-```
-
-:::
+::diff{file="example/scenes/game-scene.js"}
 
 - `this.score = 0` … スコアの数。最初は 0 です。
 - `this.scoreText` … スコアを表示する文字。`setOrigin(1, 0.5)` で右端そろえにして、右上に置きます。
@@ -33,19 +31,6 @@ this.scoreText = this.add
 ## 倒すたびに加点する
 
 ブタを消すたびに、スコアを足して表示を更新します。
-
-:::code[`update` の中の `for (const pig of this.pendingRemoval)` の中]{filepath=scenes/game-scene.js offset=154}
-
-```js
-for (const pig of this.pendingRemoval) {
-  pig.destroy();
-  this.pigsLeft -= 1;
-  this.score += 1000;
-  this.scoreText.setText('スコア: ' + this.score);
-}
-```
-
-:::
 
 - `this.score += 1000` … ブタ1匹につき 1000 点を足します。
 - `this.scoreText.setText('スコア: ' + this.score)` … 表示の文字を新しいスコアに書き換えます。
@@ -57,4 +42,10 @@ for (const pig of this.pendingRemoval) {
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

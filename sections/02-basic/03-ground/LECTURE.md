@@ -12,30 +12,19 @@ title: 地面で受け止める
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 地面を描く
 
 画面の下いっぱいに横長の帯（地面）を描きます。前の節の鳥とまったく同じで、まず**絵を置く**ところから
 始めます。鳥が `this.add.circle(...)` だったところが、四角なので `this.add.rectangle(...)` になるだけです。
+続けて地面に体を結びつけ、鳥は前の節と同じく上から落とします（それぞれ下の見出しで説明します）。
 
-:::code[`create` の中（いちばん最初）]{filepath=main.js offset=12}
-
-```js
-const groundX = 360;
-const groundY = 440;
-const groundWidth = 720;
-const groundHeight = 80;
-const groundTop = groundY - groundHeight / 2; // 地面の上面。物はこの高さに乗る
-
-const ground = this.add.rectangle(
-  groundX,
-  groundY,
-  groundWidth,
-  groundHeight,
-  0x888888,
-);
-```
-
-:::
+::diff{file="example/main.js"}
 
 `this.add.rectangle(x, y, 幅, 高さ, 色)` の `x` / `y` は、四角の**中心**です。鳥のときの
 `this.add.circle(140, 80, ...)` が円の中心だったのと同じで、Phaser の図形は中心で置きます。
@@ -52,16 +41,8 @@ _図: 中心 (360, 440) から上下に 40 ずつ。上面の 400 が `groundTop
 
 ## 地面に体を結びつける
 
-いまのままでは、地面はただの絵です。鳥はすり抜けてしまいます。前の節で鳥にやったのと同じように、
-`gameObject` で**体**（当たり判定）を結びつけます。
-
-:::code[`create` の中（いま書いた地面を描くコードの続き）]{filepath=main.js offset=26}
-
-```js
-this.matter.add.gameObject(ground, { isStatic: true });
-```
-
-:::
+`this.add.rectangle(...)` だけでは、地面はただの絵です。鳥はすり抜けてしまいます。前の節で鳥にやったのと同じように、
+地面を描くコードの続きで `gameObject` を使い、**体**（当たり判定）を結びつけます。
 
 - `this.matter.add.gameObject(絵, 設定)` … 絵に体を結びつけます。四角い絵なら、その大きさの
   四角い体ができます。
@@ -73,26 +54,7 @@ this.matter.add.gameObject(ground, { isStatic: true });
 
 ## 鳥を落として受け止める
 
-鳥は前の節と同じく上から落とします。`restitution`（跳ね返り）を少し足しておきます。
-
-:::code[`create` の中（地面に体を結びつけたコードの続き）]{filepath=main.js offset=28}
-
-```js
-const birdRadius = 18;
-
-const bird = this.add.circle(140, 80, birdRadius, 0xffffff);
-bird.setStrokeStyle(3, 0x333333);
-
-this.matter.add.gameObject(bird, {
-  shape: {
-    type: 'circle',
-    radius: birdRadius,
-  },
-  restitution: 0.2,
-});
-```
-
-:::
+鳥は前の節と同じく上から落とします。地面に体を結びつけたコードの続きに鳥を作り直し、`restitution`（跳ね返り）を少し足しておきます。
 
 - `restitution: 0.2` … ぶつかったときの跳ね返りの強さ。0 で跳ねず、1 に近いほどよく跳ねます。
 
@@ -126,4 +88,10 @@ this.matter.add.gameObject(bird, {
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

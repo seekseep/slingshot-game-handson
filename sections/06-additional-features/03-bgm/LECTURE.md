@@ -17,32 +17,22 @@ BGM は本教材用に用意したループ曲（CC0）`bgm.wav` です。下の
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え、`assets/` に BGM を追加
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## BGM を読み込む
 
 BGM の読み込みを足します。
+ループ再生するコード（下の「BGM をループ再生する」）も、下の差分に入っています。
 
-:::code[`preload` の中（効果音の読み込みの後）]{filepath=scenes/game-scene.js offset=13}
-
-```js
-this.load.audio('bgm', 'assets/bgm.wav');
-```
-
-:::
+::diff{file="example/scenes/game-scene.js"}
 
 ## BGM をループ再生する
 
-BGM を小さめの音量でループ再生します。ゲーム画面を抜けるときに止めます。
-
-:::code[`create` の中（いちばん最初）]{filepath=scenes/game-scene.js offset=17}
-
-```js
-this.bgm = this.sound.add('bgm', { loop: true, volume: 0.4 });
-this.bgm.play();
-// 画面を抜けるときに止めないと鳴り続ける。
-this.events.once('shutdown', () => this.bgm.stop());
-```
-
-:::
+`create` のいちばん最初で、BGM を小さめの音量でループ再生します。ゲーム画面を抜けるときに止めます。
 
 - `this.sound.add('bgm', { loop: true, volume: 0.4 })` … BGM を用意します。`loop: true` でくり返し、`volume: 0.4` で控えめの音量にします。
 - `this.bgm.play()` … 再生を始めます。
@@ -56,4 +46,10 @@ this.events.once('shutdown', () => this.bgm.stop());
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -17,18 +17,18 @@ title: 効果音を鳴らす
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え、`assets/` に効果音を追加
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 音を読み込む
 
 効果音の読み込みを足します。
+発射したとき・当たったときに鳴らすコード（下の見出しで説明します）も、下の差分に入っています。
 
-:::code[`preload` の中（画像の読み込みの後）]{filepath=scenes/game-scene.js offset=11}
-
-```js
-this.load.audio('launch', 'assets/launch.wav');
-this.load.audio('hit', 'assets/hit.wav');
-```
-
-:::
+::diff{file="example/scenes/game-scene.js"}
 
 - `this.load.audio('launch', 'assets/launch.wav')` … `'launch'` という名前で音を読み込みます。
 
@@ -36,30 +36,11 @@ this.load.audio('hit', 'assets/hit.wav');
 
 離して発射するときに、発射音を鳴らします。
 
-:::code[`create` の中の `pointerup` ハンドラの中（`setVelocity` の後）]{filepath=scenes/game-scene.js offset=151}
-
-```js
-bird.setStatic(false);
-bird.setVelocity(vx, vy);
-this.sound.play('launch');
-```
-
-:::
-
 - `this.sound.play('launch')` … 読み込んだ `'launch'` の音を1回鳴らします。
 
 ## 当たったときに鳴らす
 
-ブタを消すときに、当たった音を鳴らします。
-
-:::code[`update` の中の `for` の中（スコアを更新した後）]{filepath=scenes/game-scene.js offset=174}
-
-```js
-this.scoreText.setText('スコア: ' + this.score);
-this.sound.play('hit');
-```
-
-:::
+ブタを消すときに、当たった音を鳴らします（`update` の中の `for` の中、スコアを更新した後）。
 
 ## 素材のライセンス
 
@@ -74,4 +55,10 @@ this.sound.play('hit');
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

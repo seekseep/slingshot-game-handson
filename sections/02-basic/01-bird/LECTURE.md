@@ -22,36 +22,7 @@ _図: `game/` に置くのはこの 2 つだけ。`index.html` は読み込む�
 
 `index.html` は、Phaser 本体（CDN）と、自分で書く `main.js` を読み込むだけの入れ物です。
 
-:::code[ファイル全体（新規作成）]{filepath=index.html offset=1}
-
-```html
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>01 鳥を表示する</title>
-    <style>
-      body {
-        margin: 0;
-        overflow: hidden;
-        display: grid;
-        place-items: center;
-        min-height: 100vh;
-        background: #222;
-      }
-      canvas {
-        display: block;
-      }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
-    <script src="main.js" defer></script>
-  </head>
-  <body></body>
-</html>
-```
-
-:::
+::diff{file="example/index.html"}
 
 - `<script src="https://cdnjs.cloudflare.com/...phaser.min.js">` … Phaser 本体を CDN から読み込みます。インストールは不要です。
 - `<script src="main.js" defer>` … 自分で書くゲームのコードです。`defer` は「Phaser の読み込みが終わってから実行する」ための指定です。
@@ -61,24 +32,7 @@ _図: `game/` に置くのはこの 2 つだけ。`index.html` は読み込む�
 
 `main.js` に、ゲーム画面を作って鳥を1つ描くコードを書きます。
 
-:::code[ファイル全体（新規作成）]{filepath=main.js offset=1}
-
-```js
-new Phaser.Game({
-  type: Phaser.AUTO,
-  width: 720,
-  height: 480,
-  backgroundColor: '#fdf6e3',
-  scene: {
-    create: function () {
-      const bird = this.add.circle(140, 340, 18, 0xffffff);
-      bird.setStrokeStyle(3, 0x333333);
-    },
-  },
-});
-```
-
-:::
+::diff{file="example/main.js"}
 
 - `new Phaser.Game({ ... })` … ゲームを1つ起動します。中の設定で画面の大きさや色を決めます。
 - `type: Phaser.AUTO` … 描画方法（WebGL か Canvas）を Phaser におまかせします。
@@ -173,4 +127,10 @@ CSS でもおなじみの名前なので `'#...'`、`circle()` や `setStrokeSty
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

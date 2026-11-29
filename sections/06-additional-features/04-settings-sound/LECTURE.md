@@ -13,48 +13,21 @@ BGM のオン・オフを切り替えられるようにします。設定はブ�
 
 > **今回さわる `game/`:** `scenes/start-scene.js`・`scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## スタート画面にトグルを足す
 
 音の設定を切り替えるボタン（トグル）を作る仕組みを足します。設定は
 `localStorage`（ブラウザに残る保存場所）にしまいます。
 
-下のコードは `create` の閉じかっこ `}` をまたいでいます。最初の2行までが `create` の中、
-`makeToggle(x, y, label, key) {` からはクラス直下のメソッドです。
+下の差分は `create` の閉じかっこ `}` をまたいでいます。`create` の末尾に `makeToggle` を呼ぶ2行を足し、
+`}` の後の `makeToggle(x, y, label, key) {` からはクラス直下のメソッドです。
 
-:::code[`StartScene` の `create` の末尾（`makeToggle` を呼ぶ2行）と、`StartScene` クラスの中（`makeToggle` メソッド本体）]{filepath=scenes/start-scene.js offset=27}
-
-```js
-    this.makeToggle(360, 350, '効果音', 'slingshot-sfx');
-    this.makeToggle(360, 410, 'BGM', 'slingshot-bgm');
-  }
-
-  makeToggle(x, y, label, key) {
-    const text = this.add
-      .text(x, y, '', {
-        fontSize: '22px',
-        color: '#333333',
-        backgroundColor: '#f0e6d2',
-        padding: { x: 16, y: 8 },
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-
-    const render = () => {
-      const on = localStorage.getItem(key) !== 'off';
-      text.setText(label + ': ' + (on ? 'ON' : 'OFF'));
-      text.setColor(on ? '#27ae60' : '#999999');
-    };
-    render();
-
-    text.on('pointerdown', () => {
-      const on = localStorage.getItem(key) !== 'off';
-      localStorage.setItem(key, on ? 'off' : 'on');
-      render();
-    });
-  }
-```
-
-:::
+::diff{file="example/scenes/start-scene.js"}
 
 - `makeToggle(x, y, label, key)` … 指定位置にトグルを1つ作る関数です。効果音用と BGM 用の2つを作ります。
 - `localStorage.getItem(key)` … 保存された設定を読みます。`'off'` のときだけオフ、それ以外はオンとみなします。
@@ -63,40 +36,11 @@ BGM のオン・オフを切り替えられるようにします。設定はブ�
 
 ## ゲーム画面で設定を見る
 
-設定を読み、オンのときだけ音を鳴らすようにします。
+設定を読み、オンのときだけ音を鳴らすようにします。BGM を再生するコードを書き換えます。
 
-:::code[`GameScene` の `create` の中（いちばん最初。BGM を再生するコードを書き換え）]{filepath=scenes/game-scene.js offset=17}
+::diff{file="example/scenes/game-scene.js"}
 
-```js
-// 未設定なら ON。'off' と保存されているときだけ切る。
-this.sfxOn = localStorage.getItem('slingshot-sfx') !== 'off';
-this.bgmOn = localStorage.getItem('slingshot-bgm') !== 'off';
-
-this.bgm = this.sound.add('bgm', { loop: true, volume: 0.4 });
-if (this.bgmOn) this.bgm.play();
-// 画面を抜けるときに止めないと鳴り続ける。
-this.events.once('shutdown', () => this.bgm.stop());
-```
-
-:::
-
-効果音を鳴らす所も、設定を見てから鳴らすように直します。
-
-:::code[`create` の中の `pointerup` ハンドラの中（発射音の行を書き換え）]{filepath=scenes/game-scene.js offset=163}
-
-```js
-if (this.sfxOn) this.sound.play('launch');
-```
-
-:::
-
-:::code[`update` の中の `for` の中（当たった音の行を書き換え）]{filepath=scenes/game-scene.js offset=185}
-
-```js
-if (this.sfxOn) this.sound.play('hit');
-```
-
-:::
+効果音を鳴らす所（`pointerup` の中の発射音と、`update` の中の当たった音）も、設定を見てから鳴らすように直しています。
 
 ## 動かす
 
@@ -108,4 +52,10 @@ if (this.sfxOn) this.sound.play('hit');
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="scenes/start-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

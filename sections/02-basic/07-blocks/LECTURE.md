@@ -12,31 +12,17 @@ title: 箱を積んで崩す
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 箱を積む
 
 箱を縦に3つ積むコードを足します。
 
-:::code[`create` の中（地面を作ったコードの後）]{filepath=main.js offset=28}
-
-<!-- prettier-ignore -->
-```js
-const boxSize = 40;
-const towerX = 560;
-for (let i = 0; i < 3; i++) {
-  const boxY = groundTop - boxSize / 2 - i * boxSize;
-  const box = this.add.rectangle(
-    towerX,
-    boxY,
-    boxSize,
-    boxSize,
-    0xdddddd,
-  );
-  box.setStrokeStyle(3, 0x333333);
-  this.matter.add.gameObject(box, { restitution: 0.1 });
-}
-```
-
-:::
+::diff{file="example/main.js"}
 
 - `boxSize = 40` … 箱1つの大きさ（40×40）です。
 - `towerX = 560` … 箱を積む横位置（画面の右寄り）です。
@@ -62,4 +48,10 @@ _図: `y` は下が大きいので、上に積むほど数字は**小さく**な
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

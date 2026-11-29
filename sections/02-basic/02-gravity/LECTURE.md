@@ -13,21 +13,19 @@ title: 鳥に重力を与える
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 物理エンジンを有効にする
 
 `new Phaser.Game({ ... })` の設定に `physics` を足します。Phaser にはいくつか物理エンジンが
 ありますが、今回は箱の崩れ方や積み重なりを自然に扱える **Matter.js** を使います。
+あわせて `create` の中を書き換えて、鳥を物理ボディにします（後半の変更。下の「鳥を物理ボディにする」で説明します）。
 
-:::code[`new Phaser.Game({ ... })` に渡す設定オブジェクトの中（`scene` の前）]{filepath=main.js offset=6}
-
-```js
-  physics: {
-    default: 'matter',
-    matter: { gravity: { y: 1 } },
-  },
-```
-
-:::
+::diff{file="example/main.js"}
 
 - `default: 'matter'` … このゲームで使う物理エンジンを Matter に指定します。
 - `gravity: { y: 1 }` … 下向き（Y のプラス方向）にかかる重力の強さです。値を大きくすると速く落ちます。
@@ -44,28 +42,8 @@ title: 鳥に重力を与える
 
 ## 鳥を物理ボディにする
 
-`create` の中を書き換えます。丸を作るところは同じですが、落ちる様子が見えるように**少し上（y=80）**から
+上の差分の後半は `create` の中の書き換えです。丸を作るところは同じですが、落ちる様子が見えるように**少し上（y=80）**から
 始め、作った丸を **Matter の物理ボディに変換**します。
-
-:::code[設定オブジェクトの `scene` の中にある `create`（まるごと書き換え）]{filepath=main.js offset=11}
-
-```js
-    create: function () {
-      const birdRadius = 18;
-
-      const bird = this.add.circle(140, 80, birdRadius, 0xffffff);
-      bird.setStrokeStyle(3, 0x333333);
-
-      this.matter.add.gameObject(bird, {
-        shape: {
-          type: 'circle',
-          radius: birdRadius,
-        },
-      });
-    },
-```
-
-:::
 
 - `this.matter.add.gameObject(bird, { ... })` … 「**見た目の丸 `bird` に、物理の体をくっつける**」命令です。
 - `shape` … 当たり判定の形。半径 `birdRadius` の円（`circle`）にしています。
@@ -122,4 +100,10 @@ bird.setStatic(true); // 体の命令（05 で使う。いまは計算しない�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

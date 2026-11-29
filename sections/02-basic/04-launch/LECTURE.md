@@ -13,52 +13,21 @@ title: クリックで飛ばす
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
-## 鳥をパチンコの位置に置く
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
+## 鳥を置いて、クリックで飛ばす
 
 落ちてくる代わりに、鳥を最初から地面の上（パチンコの位置）に置いておきます。
+そのうえで、画面をクリックしたときに、鳥へ速度を与えて飛ばします。
 
-:::code[`create` の中（地面を作ったコードの後。前の節で鳥を作っていた部分を置き換える）]{filepath=main.js offset=28}
-
-<!-- prettier-ignore -->
-```js
-const birdRadius = 18;
-
-const bird = this.add.circle(
-  140,
-  groundTop - birdRadius,
-  birdRadius,
-  0xffffff,
-);
-bird.setStrokeStyle(3, 0x333333);
-
-this.matter.add.gameObject(bird, {
-  shape: {
-    type: 'circle',
-    radius: birdRadius,
-  },
-  restitution: 0.2,
-});
-```
-
-:::
+::diff{file="example/main.js"}
 
 - `groundTop - birdRadius` … 鳥の中心を地面のちょうど上にのせるための高さです。`groundTop` は
   地面の上面（400）なので、そこから半径のぶんだけ持ち上げています。
-
-## クリックで勢いをつける
-
-画面をクリックしたときに、鳥へ速度を与えて飛ばします。
-
-:::code[`create` の中（鳥を作ったコードの続き）]{filepath=main.js offset=46}
-
-```js
-this.input.on('pointerdown', function () {
-  bird.setVelocity(12, -12);
-});
-```
-
-:::
-
 - `this.input.on('pointerdown', ...)` … 画面が押された（クリック／タップされた）ときに中の処理を実行します。
 - `bird.setVelocity(12, -12)` … 鳥の速度を「横 +12（右へ）・縦 −12（上へ）」に設定します。
   Y はプラスが下向きなので、マイナスで上向きになります。結果として右上へ飛び出します。
@@ -112,4 +81,10 @@ this.input.on('pointerdown', function () {
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

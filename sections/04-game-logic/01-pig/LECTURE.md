@@ -12,30 +12,17 @@ title: 標的（ブタ）を置く
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## ブタを置く
 
 標的のブタを3匹置きます。鳥（白い丸）と区別できるよう、灰色の丸にします。
 
-:::code[`GameScene` の `create` の中（箱を積む `for` の後）]{filepath=scenes/game-scene.js offset=32}
-
-```js
-const pigRadius = 16;
-const pigPositions = [
-  { x: 460, y: groundTop - pigRadius }, // 手前のブタ
-  { x: towerX, y: groundTop - boxSize * 3 - pigRadius }, // タワーの上のブタ
-  { x: 660, y: groundTop - pigRadius }, // 奥のブタ
-];
-for (const pos of pigPositions) {
-  const pig = this.add.circle(pos.x, pos.y, pigRadius, 0xaaaaaa);
-  pig.setStrokeStyle(3, 0x333333);
-  this.matter.add.gameObject(pig, {
-    shape: { type: 'circle', radius: pigRadius },
-    restitution: 0.2,
-  });
-}
-```
-
-:::
+::diff{file="example/scenes/game-scene.js"}
 
 - `pigRadius = 16` … ブタの大きさ（鳥より少し小さめ）。
 - `pigPositions` … ブタを置く場所のリスト。箱タワーの手前の地面・箱タワーの上・箱タワーの奥の地面の3か所です。
@@ -58,4 +45,10 @@ _図: 横位置は 460・560・660。`groundTop` から引く量だけで、高�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

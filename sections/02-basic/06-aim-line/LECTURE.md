@@ -13,50 +13,24 @@ title: 狙いの線を表示する
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
-## 線を描く道具を用意する
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
+## 引っ張っている間だけ線を引く
 
 狙いの線を描くための専用の「お絵かき道具」を1つ用意します。毎フレーム描き直すので、変数に持っておきます。
+引っ張っている間（`pointermove`）にこの道具で線を描き、離したとき（`pointerup`）に線を消します。
 
-:::code[`create` の中（`anchor` を決めたあたり）]{filepath=main.js offset=33}
-
-```js
-const aim = this.add.graphics();
-```
-
-:::
-
-## 引っ張っている間に線を引く
-
-狙いの線を描くコードを足します。
-
-:::code[`create` の中の `pointermove` ハンドラの中（鳥を引っ張る処理の後）]{filepath=main.js offset=64}
-
-```js
-const forwardX = anchor.x + (anchor.x - bird.x) * 1.5;
-const forwardY = anchor.y + (anchor.y - bird.y) * 1.5;
-aim.clear();
-aim.lineStyle(2, 0x333333, 0.5);
-aim.lineBetween(bird.x, bird.y, forwardX, forwardY);
-```
-
-:::
+::diff{file="example/main.js"}
 
 - `forwardX` / `forwardY` … パチンコの位置から「引っ張った向きと反対（＝飛ぶ向き）」へ、少し先の点を計算します。
 - `aim.clear()` … 前のフレームで引いた線を消します。これをしないと線が残り続けてしまいます。
 - `aim.lineStyle(2, 0x333333, 0.5)` … 線の太さ 2・色（濃いグレー）・濃さ 0.5（半透明）を決めます。
 - `aim.lineBetween(...)` … 鳥の位置から `forward` の点まで、まっすぐな線を引きます。
-
-## 離したら線を消す
-
-離したときに、狙いの線を消します。
-
-:::code[`create` の中の `pointerup` ハンドラの中（`dragging = false;` の後）]{filepath=main.js offset=75}
-
-```js
-aim.clear();
-```
-
-:::
+- `pointerup` の中の `aim.clear()` … 離したときに、狙いの線を消します。
 
 ## 動かす
 
@@ -65,4 +39,10 @@ aim.clear();
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::
