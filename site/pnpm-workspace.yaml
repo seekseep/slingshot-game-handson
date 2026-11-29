@@ -1,4 +1,4 @@
-# esbuild は postinstall でプラットフォーム用バイナリを配置するため、
+# esbuild・sharp（画像の最適化）は postinstall でプラットフォーム用バイナリを配置するため、
 # ビルドスクリプトの実行を許可する（pnpm は既定でブロックし、ブロックされたままだと
 # `pnpm run build` が依存チェックの段階で exit 1 になる）。
 # sharp（画像の最適化）も同じ理由で許可する。
