@@ -2,6 +2,8 @@
   "title": "パチンコ物理ゲーム ハンズオン",
   "description": "Phaser 3 + Matter.js でパチンコ物理ゲームを段階的に作る",
   "category": "game",
+  "level": 2,
+  "audience": "JavaScript で物理演算のゲームを作ってみたい人",
   "tags": [],
   "publishedAt": "2026-07-29",
   "visibility": "public",
