@@ -13,16 +13,9 @@ Phaser 3 + Matter.js で「パチンコ物理ゲーム（アングリーバー�
 
 Phaser 本体は CDN（cdnjs）から読み込みます。
 
-## これまでのハンズオン
+## その他のハンズオン
 
-過去に実施したハンズオンの資料です。あわせてどうぞ。
-
-- 2026-07 [スイカゲーム風パズル ハンズオン](https://seekseep.github.io/physics-based-game-handson/) — Phaser 3 + Matter.js で落ち物パズルを段階的に作る
-- 2026-06 [Cloudflare で学ぶ「公開」と「運用」ハンズオン](https://seekseep.github.io/cloudflare-introduction-handson/) — AI で作ったアプリを無料で公開する
-- 2026-05 [AI Webapp Security ハンズオン 2026](https://seekseep.github.io/ai-webapp-security-handson-2026/) — Web アプリのセキュリティとパフォーマンス
-- 2026-01 [シミュレーションゲーム作成ハンズオン 2026](https://github.com/seekseep/simulation-game-handson-2026) — ブラウザでシミュレーションゲームを作る（[デモ](https://github.com/seekseep/simulation-game-handson-2026-demo)）
-- 2025-12 [AI お絵描きハンズオン](https://github.com/seekseep/ai-drawing-handson) — 画像生成 AI を使って絵を描く
-- 2025-02 [Web アプリ開発の基本を学ぶハンズオン](https://github.com/seekseep/webapp-handson-2025) — Web アプリ開発のひととおりを体験する
+ほかのハンズオンは、まとめサイト **[ハンズ音頭](https://handsondo.dev/)** で探せます。
 
 ## 素材のライセンス
 
